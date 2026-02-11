@@ -62,9 +62,11 @@ export abstract class BaseActions {
 
   /**
    * Wait for a specific URL pattern
+   * @param urlPattern - URL string or RegExp to wait for
+   * @param timeout - Optional timeout in milliseconds
    */
-  async waitForUrl(urlPattern: string | RegExp): Promise<void> {
-    await this.page.waitForURL(urlPattern);
+  async waitForUrl(urlPattern: string | RegExp, timeout?: number): Promise<void> {
+    await this.page.waitForURL(urlPattern, { timeout });
   }
 
   /**

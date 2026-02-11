@@ -38,8 +38,11 @@ export class AuthenticationActions extends BaseActions {
     await this.loginPage.goto();
     await this.loginPage.login(credentials.username, credentials.password);
 
-    // Wait for navigation to complete
-    await this.waitForNavigation();
+    // Wait for either: redirect to inventory (success) OR error message appears (failure)
+    await Promise.race([
+      this.page.waitForURL(/inventory\.html/),
+      this.loginPage.errorMessage.waitFor({ state: 'visible', timeout: 5000 }),
+    ]);
 
     // Check if login was successful
     if (this.productListPage.isOnInventoryPage()) {
@@ -109,7 +112,9 @@ export class AuthenticationActions extends BaseActions {
 
     return this.executeWithResult(async () => {
       await this.productListPage.clickLogout();
-      await this.waitForNavigation();
+      
+      // Wait for redirect to login page
+      await this.waitForUrl(/saucedemo\.com\/?$/, 5000);
 
       // Verify we're back on login page
       if (!this.loginPage.isOnLoginPage()) {
@@ -141,10 +146,13 @@ export class AuthenticationActions extends BaseActions {
 
   /**
    * Check if user is currently logged in
-   * @returns True if on inventory page (logged in)
+   * @returns True if on any authenticated page (not on login page)
    */
   isLoggedIn(): boolean {
-    return this.productListPage.isOnInventoryPage();
+    const url = this.getCurrentUrl();
+    // User is logged in if they're on any page other than login
+    return url.includes('saucedemo.com') && 
+           !this.loginPage.isOnLoginPage();
   }
 
   /**

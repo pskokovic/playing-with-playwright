@@ -66,7 +66,9 @@ export class CheckoutActions extends BaseActions {
       }
 
       await this.shippingPage.completeShippingStep(address);
-      await this.waitForNavigation();
+      
+      // Wait for navigation to payment page
+      await this.waitForUrl(/checkout-step-two\.html/, 5000);
 
       // Verify navigation to payment page
       if (!this.paymentPage.isOnPaymentPage()) {
@@ -145,7 +147,9 @@ export class CheckoutActions extends BaseActions {
       }
 
       await this.paymentPage.completePaymentStep();
-      await this.waitForNavigation();
+      
+      // Wait for navigation to confirmation page
+      await this.waitForUrl(/checkout-complete\.html/, 5000);
 
       // Verify navigation to confirmation page
       if (!this.confirmationPage.isOnConfirmationPage()) {
@@ -167,7 +171,9 @@ export class CheckoutActions extends BaseActions {
       }
 
       await this.paymentPage.clickCancel();
-      await this.waitForNavigation();
+      
+      // Wait for navigation back to inventory
+      await this.waitForUrl(/inventory\.html/, 5000);
     });
   }
 
@@ -211,7 +217,9 @@ export class CheckoutActions extends BaseActions {
       }
 
       await this.confirmationPage.clickBackHome();
-      await this.waitForNavigation();
+      
+      // Wait for navigation back to inventory
+      await this.waitForUrl(/inventory\.html/, 5000);
     });
   }
 

@@ -276,6 +276,9 @@ export class CustomerDSL extends BaseDSL {
     // Step 3: Complete checkout
     const confirmation = await this.checkout(shippingAddress);
     
+    // Step 4: Return to products page for continued shopping
+    await this.checkoutActions.returnToProducts();
+    
     return {
       productName,
       confirmation,
@@ -310,6 +313,9 @@ export class CustomerDSL extends BaseDSL {
     
     // Step 3: Complete checkout
     const confirmation = await this.checkout(shippingAddress);
+    
+    // Step 4: Return to products page for continued shopping
+    await this.checkoutActions.returnToProducts();
     
     return {
       productName: productNames.join(', '),

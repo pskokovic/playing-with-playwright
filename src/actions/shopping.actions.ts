@@ -27,7 +27,7 @@ export class ShoppingActions extends BaseActions {
    */
   async goToProducts(): Promise<void> {
     await this.productListPage.goto();
-    await this.waitForNavigation();
+    await this.waitForUrl(/inventory\.html/, 5000);
   }
 
   /**
@@ -38,7 +38,7 @@ export class ShoppingActions extends BaseActions {
   async sortProducts(option: SortOption): Promise<string[]> {
     this.log(`Sorting products by: ${option}`);
     await this.productListPage.sortBy(option);
-    await this.wait(500); // Allow sort to complete
+    // Sort is synchronous in the DOM, no wait needed
     return this.productListPage.getAllProductNames();
   }
 
@@ -185,7 +185,7 @@ export class ShoppingActions extends BaseActions {
    */
   async goToCart(): Promise<void> {
     await this.productListPage.goToCart();
-    await this.waitForNavigation();
+    await this.waitForUrl(/cart\.html/, 5000);
   }
 
   /**
@@ -287,7 +287,9 @@ export class ShoppingActions extends BaseActions {
       }
 
       await this.cartPage.proceedToCheckout();
-      await this.waitForNavigation();
+      
+      // Wait for navigation to checkout shipping page
+      await this.waitForUrl(/checkout-step-one\.html/, 5000);
     });
   }
 
@@ -305,7 +307,9 @@ export class ShoppingActions extends BaseActions {
 
     return this.executeWithResult(async () => {
       await this.cartPage.continueShopping();
-      await this.waitForNavigation();
+      
+      // Wait for navigation back to inventory
+      await this.waitForUrl(/inventory\.html/, 5000);
     });
   }
 
