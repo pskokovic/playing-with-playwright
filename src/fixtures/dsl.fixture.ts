@@ -64,11 +64,13 @@ export const test = base.extend<DSLFixtures>({
     // Setup: Create the DSL instance
     const customer = new CustomerDSL(page);
     
-    // Run the test with the fixture
-    await use(customer);
-    
-    // Teardown: Ensure logout if user was authenticated
-    await customer.cleanup();
+    try {
+      // Run the test with the fixture
+      await use(customer);
+    } finally {
+      // Teardown: Logout if user is authenticated (always runs)
+      await customer.ensureLoggedOut();
+    }
   },
 
   /**
@@ -83,11 +85,13 @@ export const test = base.extend<DSLFixtures>({
     // Setup: Create the DSL instance
     const admin = new AdminDSL(page);
     
-    // Run the test with the fixture
-    await use(admin);
-    
-    // Teardown: Ensure logout if user was authenticated
-    await admin.cleanup();
+    try {
+      // Run the test with the fixture
+      await use(admin);
+    } finally {
+      // Teardown: Logout if user is authenticated (always runs)
+      await admin.ensureLoggedOut();
+    }
   },
 });
 
@@ -122,11 +126,13 @@ export const authenticatedTest = test.extend<DSLFixtures>({
     // Pre-authenticate
     await customer.loginAsStandardUser();
     
-    // Run the test
-    await use(customer);
-    
-    // Cleanup
-    await customer.cleanup();
+    try {
+      // Run the test
+      await use(customer);
+    } finally {
+      // Teardown: Logout if still authenticated
+      await customer.ensureLoggedOut();
+    }
   },
 });
 
@@ -141,12 +147,14 @@ export const isolatedTest = test.extend<DSLFixtures>({
     const page = await context.newPage();
     const customer = new CustomerDSL(page);
     
-    // Run the test
-    await use(customer);
-    
-    // Cleanup
-    await customer.cleanup();
-    await context.close();
+    try {
+      // Run the test
+      await use(customer);
+    } finally {
+      // Teardown: Logout and close context
+      await customer.ensureLoggedOut();
+      await context.close();
+    }
   },
   
   admin: async ({ browser }, use) => {
@@ -155,12 +163,14 @@ export const isolatedTest = test.extend<DSLFixtures>({
     const page = await context.newPage();
     const admin = new AdminDSL(page);
     
-    // Run the test
-    await use(admin);
-    
-    // Cleanup
-    await admin.cleanup();
-    await context.close();
+    try {
+      // Run the test
+      await use(admin);
+    } finally {
+      // Teardown: Logout and close context
+      await admin.ensureLoggedOut();
+      await context.close();
+    }
   },
 });
 

@@ -118,6 +118,25 @@ export abstract class BaseDSL {
     this.clearAuthenticated();
   }
 
+  /**
+   * Ensure user is logged out (safe to call anytime).
+   * This is the preferred teardown method - only logs out if authenticated.
+   * Does not throw errors, suitable for use in finally blocks.
+   */
+  async ensureLoggedOut(): Promise<void> {
+    if (!this._isAuthenticated) {
+      return; // Already logged out
+    }
+
+    try {
+      await this.authActions.ensureLoggedOut();
+    } catch {
+      // Ignore errors - user might have navigated away or session expired
+    } finally {
+      this.clearAuthenticated();
+    }
+  }
+
   // ============================================================
   // Verification Operations (Business Language)
   // ============================================================
