@@ -1,0 +1,91 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "lib": [
+            "es2022"
+        ],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+        "outDir": "./dist",
+        "rootDir": "./",
+        "baseUrl": "./",
+        "paths": {
+            "@config/*": [
+                "src/config/*"
+            ],
+            "@types/*": [
+                "src/types/*"
+            ],
+            "@pages/*": [
+                "src/pages/*"
+            ],
+            "@actions/*": [
+                "src/actions/*"
+            ],
+            "@dsl/*": [
+                "src/dsl/*"
+            ],
+            "@fixtures/*": [
+                "src/fixtures/*"
+            ]
+        },
+        "moduleDetection": "force",
+        "allowSyntheticDefaultImports": true,
+        "resolvePackageJsonExports": true,
+        "resolvePackageJsonImports": true,
+        "useDefineForClassFields": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictBindCallApply": true,
+        "strictPropertyInitialization": true,
+        "strictBuiltinIteratorReturn": true,
+        "alwaysStrict": true,
+        "useUnknownInCatchVariables": true
+    },
+    "files": [
+        "./src/actions/authentication.actions.ts",
+        "./src/actions/base.actions.ts",
+        "./src/actions/checkout.actions.ts",
+        "./src/actions/shopping.actions.ts",
+        "./src/config/environment.config.ts",
+        "./src/dsl/base.dsl.ts",
+        "./src/dsl/actors/admin.dsl.ts",
+        "./src/dsl/actors/customer.dsl.ts",
+        "./src/fixtures/dsl.fixture.ts",
+        "./src/pages/authentication/login.page.ts",
+        "./src/pages/base/base.page.ts",
+        "./src/pages/checkout/confirmation.page.ts",
+        "./src/pages/checkout/payment.page.ts",
+        "./src/pages/checkout/shipping.page.ts",
+        "./src/pages/shopping/cart.page.ts",
+        "./src/pages/shopping/product-list.page.ts",
+        "./src/types/credentials.types.ts",
+        "./src/types/product.types.ts",
+        "./src/types/test-data.types.ts",
+        "./tests/e2e/smoke-suite.spec.ts",
+        "./tests/e2e/authentication/login.spec.ts",
+        "./tests/e2e/checkout/complete-purchase.spec.ts",
+        "./tests/e2e/shopping/add-to-cart.spec.ts",
+        "./tests/e2e/shopping/product-search.spec.ts",
+        "./playwright.config.ts"
+    ],
+    "include": [
+        "src/**/*.ts",
+        "tests/**/*.ts",
+        "playwright.config.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}
